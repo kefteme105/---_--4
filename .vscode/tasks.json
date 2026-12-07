@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ПР10: установить зависимости",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["ci"],
+      "options": { "cwd": "${workspaceFolder}/practice-10" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР10: запустить API",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["start"],
+      "options": { "cwd": "${workspaceFolder}/practice-10" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР10: выполнить 174 теста",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["test"],
+      "options": { "cwd": "${workspaceFolder}/practice-10" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР10: проверить вариант 5",
+      "type": "process",
+      "command": "node",
+      "args": ["tools/demo-http.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР11: выполнить 41 проверку схемы",
+      "type": "shell",
+      "command": "node ../tools/start-db.mjs; if ($LASTEXITCODE -eq 0) { $line=(Get-Content .env | Where-Object { $_.StartsWith('DATABASE_URL=') }); $u=[uri]$line.Substring(13); $env:PGPASSWORD=$u.UserInfo.Split(':')[1]; & 'D:\\DATA\\.tip-pr10-14-postgres\\runtime\\bin\\psql.exe' -X -h 127.0.0.1 -p 5544 -U tip_pr11 -d tip_pr11 -v ON_ERROR_STOP=1 -f checks/schema.check.sql }",
+      "options": { "cwd": "${workspaceFolder}/practice-11" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР12: установить зависимости",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["ci"],
+      "options": { "cwd": "${workspaceFolder}/practice-12" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР12: запустить API с PostgreSQL",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["start"],
+      "options": { "cwd": "${workspaceFolder}/practice-12" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР12: выполнить 28 тестов",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["test"],
+      "options": { "cwd": "${workspaceFolder}/practice-12" },
+      "problemMatcher": []
+    }
+  ]
+}
