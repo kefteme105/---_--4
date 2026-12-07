@@ -12,7 +12,6 @@ function run(title, command, args, cwd, env = {}) {
     env: { ...process.env, ...env },
     stdio: 'inherit',
     windowsHide: true,
-    shell: command.endsWith('.cmd'),
   });
   if (result.status !== 0) {
     console.error(`\nПроверка не пройдена: ${title}`);
@@ -20,9 +19,12 @@ function run(title, command, args, cwd, env = {}) {
   }
 }
 
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const npm = process.platform === 'win32' ? (process.env.ComSpec ?? 'cmd.exe') : 'npm';
+const npmTestArgs = process.platform === 'win32'
+  ? ['/d', '/s', '/c', 'npm.cmd test']
+  : ['test'];
 
-run('ПР10 — 174 теста', npm, ['test'], path.join(root, 'practice-10'));
+run('ПР10 — 174 теста', npm, npmTestArgs, path.join(root, 'practice-10'));
 run('Запуск PostgreSQL', process.execPath, ['tools/start-db.mjs'], root);
 
 const practice11 = path.join(root, 'practice-11');
@@ -46,7 +48,7 @@ run(
   { PGPASSWORD: decodeURIComponent(databaseUrl.password) },
 );
 
-run('ПР12 — 28 тестов', npm, ['test'], path.join(root, 'practice-12'));
+run('ПР12 — 28 тестов', npm, npmTestArgs, path.join(root, 'practice-12'));
 
 console.log('\n========== ИТОГ ==========');
 console.log('ПР10: 174 теста — PASS');
