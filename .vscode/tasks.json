@@ -101,6 +101,14 @@
       "options": { "cwd": "${workspaceFolder}/practice-12" },
       "dependsOn": "PostgreSQL: запустить локальную базу",
       "problemMatcher": []
+    },
+    {
+      "label": "ПР12: показать SQL, параметры и таблицу",
+      "type": "process",
+      "command": "node",
+      "args": ["tools/show-pr12.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
     }
   ]
 }

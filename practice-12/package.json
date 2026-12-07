@@ -13,7 +13,8 @@
     "check:queries": "node --test checks/query-builders.test.js checks/store.test.js",
     "check:api": "node --test checks/api.test.js",
     "check:db": "node --env-file-if-exists=.env --test --test-concurrency=1 checks/database.test.js checks/variant-persistence.test.js",
-    "example": "node --env-file-if-exists=.env examples/persistence.js"
+    "example": "node --env-file-if-exists=.env examples/persistence.js",
+    "report:query": "node --env-file-if-exists=.env examples/report-query.js"
   },
   "dependencies": {
     "express": "5.1.0",
