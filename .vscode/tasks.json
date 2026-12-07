@@ -2,6 +2,14 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "PostgreSQL: запустить локальную базу",
+      "type": "process",
+      "command": "node",
+      "args": ["tools/start-db.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
       "label": "ПР10: установить зависимости",
       "type": "process",
       "command": "npm.cmd",
@@ -55,6 +63,7 @@
       "command": "npm.cmd",
       "args": ["start"],
       "options": { "cwd": "${workspaceFolder}/practice-12" },
+      "dependsOn": "PostgreSQL: запустить локальную базу",
       "isBackground": true,
       "problemMatcher": []
     },
@@ -64,6 +73,7 @@
       "command": "npm.cmd",
       "args": ["test"],
       "options": { "cwd": "${workspaceFolder}/practice-12" },
+      "dependsOn": "PostgreSQL: запустить локальную базу",
       "problemMatcher": []
     }
   ]
