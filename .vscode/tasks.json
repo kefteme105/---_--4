@@ -2,6 +2,32 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Клиент сайта: установить зависимости",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["ci"],
+      "options": { "cwd": "${workspaceFolder}/client-practice-08" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР10: открыть визуальный сайт",
+      "type": "process",
+      "command": "node",
+      "args": ["tools/start-site.mjs", "10"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ПР12: открыть визуальный сайт с PostgreSQL",
+      "type": "process",
+      "command": "node",
+      "args": ["tools/start-site.mjs", "12"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
       "label": "PostgreSQL: запустить локальную базу",
       "type": "process",
       "command": "node",
